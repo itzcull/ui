@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.vitest-attachments/
+*.tgz
+*.log
+.pnpm-debug.log*
+.env
+.env.*
+!.env.example
+.mise.local.toml
+.DS_Store
