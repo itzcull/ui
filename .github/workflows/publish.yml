@@ -1,0 +1,35 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: false
+          require-lockfile: true
+      - name: Verify release version
+        shell: bash
+        run: |
+          package_version=$(node -p "require('./package.json').version")
+          jsr_version=$(node -p "require('./jsr.json').version")
+          test "$package_version" = "$jsr_version"
+          test "$GITHUB_REF_NAME" = "v$package_version"
+      - run: pnpm run build
+      - run: npm pack --dry-run
+      - run: pnpm exec jsr publish --dry-run
+      - run: npm publish
+      - run: pnpm run publish:jsr
