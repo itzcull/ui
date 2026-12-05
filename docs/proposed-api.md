@@ -1,6 +1,6 @@
 # Proposed `defineComponent` API
 
-**Status: proposal, not implemented.** `defineComponent` describes a pattern for component factories such as `defineButton`. For the API available today, see the [React button documentation](../README.md#react-button).
+**Status:** [React Button](../README.md#react-button) implements this pattern using the shared Button contract in core. `defineComponent` describes the pattern, not a public factory. This document does not specify a Solid Button implementation.
 
 ## Define the choices, defaults, and styles
 
@@ -68,4 +68,4 @@ Use the [colocated test convention](../README.md#source-and-test-layout). Specif
 | Browser behaviour | Activate the enabled button with the keyboard. It invokes the consumer's click handler. After setting `disabled`, the same action must not invoke it. |
 | Styling application | Supply a CSS rule for `label-danger`. In a browser, check the label’s computed style when both conditions match and after changing `kind`. Check the root’s inline opacity separately. |
 
-Before implementation, decide what happens when a variant has no default and no instance value, and how to handle a variant name that conflicts with a built-in prop. Also decide which value wins if two matching variants set the same inline property, and how an instance's `className` or `style` combines with styles for its slot.
+For Button's fallback value, reserved names, and precedence rules, see the [React Button contract](../README.md#react-button).

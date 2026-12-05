@@ -64,11 +64,13 @@ Organize renderer tests into these contract categories:
 2. **Browser behaviour** verifies pointer, keyboard, focus, form, and state behaviour in a browser environment.
 3. **Styling application** verifies that consumer classes and inline styles apply to the documented component or slot.
 
+To run the tests, install dependencies with `pnpm install`. Install the test browser with `pnpm exec playwright install chromium`, then run `pnpm test`.
+
 ## React button
 
 Import the React implementation from `@cullenlabs/ui-react`.
 
-Call `defineButton` at module scope. Its `Button` renders a native `button`. Its optional `ButtonLabel` renders the label. The React API does not expose Base UI's `render` or `nativeButton` props.
+Declare variants and defaults once with `defineButton` at module scope. A variant name becomes a Button prop, not a DOM attribute. Use names that do not conflict with native Button props, `base`, `config`, `styles`, `button`, or `label`. Its `Button` renders a native `button`. Its optional `ButtonLabel` renders the label. The React API does not expose Base UI's `render` or `nativeButton` props.
 
 ```tsx
 'use client'
@@ -76,8 +78,15 @@ Call `defineButton` at module scope. Its `Button` renders a native `button`. Its
 import { defineButton } from '@cullenlabs/ui-react'
 
 const { Button, ButtonLabel } = defineButton({
-  button: { type: 'submit', className: 'primary' },
-  label: { className: 'button-label' }
+  kind: ['ghost', 'primary'],
+  config: { type: 'submit', kind: 'primary' },
+  styles: {
+    root: {
+      base: ({ disabled }) => ({ style: { opacity: disabled ? 0.5 : 1 } }),
+      kind: { primary: { className: 'primary' } }
+    },
+    label: { base: { className: 'button-label' } }
+  }
 })
 
 export function SaveButton({ saving }: { saving: boolean }) {
@@ -91,4 +100,6 @@ export function SaveButton({ saving }: { saving: boolean }) {
 
 Use `ButtonLabel` inside `Button`. The label renders a `span` with `data-slot="button-label"`. When the button is disabled, the label also has `data-disabled`. If you do not need separate label styles, put text directly inside `Button`.
 
-Props on a part replace the matching factory defaults. This rule also applies to `className` and the whole `style` object. See [`ButtonOptions`](./pkgs/react/src/components/button/button.tsx) for the available defaults.
+If neither the instance nor `config` selects a variant value, Button uses the first declared value. For each slot, Button applies `base`, then matching rules in variant declaration order. It joins class names and merges inline properties. Later inline properties win. A slot rule can read other selected variants to express a [compound style](./docs/proposed-api.md#define-the-choices-defaults-and-styles).
+
+The existing `button` and `label` factory defaults still work. Their `className` and `style` replace the corresponding recipe output. Instance props take precedence over factory defaults, including the whole `style` object. See [`ButtonOptions`](./pkgs/react/src/components/button/button.tsx) for the available defaults.

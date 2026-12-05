@@ -33,6 +33,7 @@ jobs:
               test "$GITHUB_REF_NAME" = "v$package_version"
             )
           done
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
       - run: pnpm run pack:check
       - run: pnpm run publish:jsr:check
