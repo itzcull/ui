@@ -22,10 +22,10 @@ Components supply semantics, state, and styling hooks. Consumers supply all CSS,
 
 ## Source and test layout
 
-Place each renderer-neutral component contract and its test in `packages/core/src/components`:
+Place each renderer-neutral component contract and its test in `pkgs/core/src/components`:
 
 ```text
-packages/
+pkgs/
   core/
     src/
       components/
@@ -39,7 +39,7 @@ packages/
 Renderer packages mirror the core component names:
 
 ```text
-packages/
+pkgs/
   react/
     src/
       components/
@@ -91,4 +91,4 @@ export function SaveButton({ saving }: { saving: boolean }) {
 
 Use `ButtonLabel` inside `Button`. The label renders a `span` with `data-slot="button-label"`. When the button is disabled, the label also has `data-disabled`. If you do not need separate label styles, put text directly inside `Button`.
 
-Props on a part replace the matching factory defaults. This rule also applies to `className` and the whole `style` object. See [`ButtonOptions`](./packages/react/src/components/button/button.tsx) for the available defaults.
+Props on a part replace the matching factory defaults. This rule also applies to `className` and the whole `style` object. See [`ButtonOptions`](./pkgs/react/src/components/button/button.tsx) for the available defaults.

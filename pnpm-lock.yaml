@@ -39,13 +39,13 @@ importers:
         specifier: ^4.0.18
         version: 4.1.12(@types/node@24.19.4)(vite@8.4.1(@types/node@24.19.4))
 
-  packages/core:
+  pkgs/core:
     dependencies:
       '@ui-sdk/core':
         specifier: 0.1.0-beta.24
         version: 0.1.0-beta.24
 
-  packages/react:
+  pkgs/react:
     dependencies:
       '@cullenlabs/ui-core':
         specifier: workspace:*
@@ -54,7 +54,7 @@ importers:
         specifier: ^19.0.0
         version: 19.3.1
 
-  packages/solid:
+  pkgs/solid:
     dependencies:
       '@cullenlabs/ui-core':
         specifier: workspace:*

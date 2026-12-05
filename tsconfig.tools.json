@@ -7,6 +7,6 @@
     ]
   },
   "include": [
-    "packages/*/vite.config.ts"
+    "pkgs/*/vite.config.ts"
   ]
 }

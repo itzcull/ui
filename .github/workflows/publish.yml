@@ -24,7 +24,7 @@ jobs:
       - name: Verify release versions
         shell: bash
         run: |
-          for package_directory in packages/*; do
+          for package_directory in pkgs/*; do
             (
               cd "$package_directory"
               package_version=$(node -p "require('./package.json').version")
@@ -38,6 +38,6 @@ jobs:
       - run: pnpm run publish:jsr:check
       - name: Publish npm packages
         run: >-
-          pnpm --recursive --filter './packages/*' publish
+          pnpm --recursive --filter './pkgs/*' publish
           --access public --no-git-checks
       - run: pnpm run publish:jsr
