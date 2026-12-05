@@ -2,7 +2,29 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { defineButton } from '@cullenlabs/ui'
+import { defineButton } from '@cullenlabs/ui/react'
+
+test('button parts have no library styles unless the consumer supplies them', () => {
+  const { Button, ButtonLabel } = defineButton()
+  const html = renderToStaticMarkup(createElement(Button, {}, createElement(ButtonLabel, {}, 'Save')))
+
+  assert.doesNotMatch(html, / (class|style)=/)
+  assert.match(html, /<button\b[^>]*type="button"/)
+})
+
+test('instance styles replace factory styles on both parts', () => {
+  const { Button, ButtonLabel } = defineButton({
+    button: { className: 'factory-root', style: { color: 'red' } },
+    label: { className: 'factory-label' }
+  })
+  const html = renderToStaticMarkup(createElement(Button, { className: 'local', style: { opacity: 1 } },
+    createElement(ButtonLabel, { className: 'caption' }, 'Save')))
+
+  assert.match(html, /<button\b[^>]*class="local"/)
+  assert.match(html, /style="opacity:1"/)
+  assert.match(html, /<span\b[^>]*class="caption"/)
+  assert.doesNotMatch(html, /factory-|color:red/)
+})
 
 test('configured buttons render the shared behavior and labeled content', () => {
   const { Button, ButtonLabel } = defineButton({
