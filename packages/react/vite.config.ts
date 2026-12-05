@@ -6,8 +6,8 @@ export default defineConfig({
     rolldownOptions: {
       external(id) {
         if (id.startsWith('.') || isAbsolute(id) || id.startsWith('\0')) return false
-        if (/^(react|@ui-sdk\/core)(\/|$)/.test(id)) return true
-        throw new Error(`Unsupported runtime import: ${id}. Use @ui-sdk/core or the host framework.`)
+        if (/^(react|@cullenlabs\/ui-core)(\/|$)/.test(id)) return true
+        throw new Error(`Unsupported React runtime import: ${id}. Use @cullenlabs/ui-core or React.`)
       }
     },
     lib: {

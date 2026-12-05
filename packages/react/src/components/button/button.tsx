@@ -2,7 +2,11 @@ import {
   createContext, createElement, useContext, useId, useMemo,
   type ComponentPropsWithRef, type CSSProperties, type ReactElement
 } from 'react'
-import { buttonAttributes, type ButtonState } from '../core/button.ts'
+import {
+  buttonAttributes,
+  type ButtonState,
+  type DefineButtonOptions
+} from '@cullenlabs/ui-core'
 
 interface ButtonStyles {
   className?: string | ((state: ButtonState) => string | undefined)
@@ -14,11 +18,9 @@ interface ButtonProps extends Omit<ComponentPropsWithRef<'button'>, keyof Button
 }
 
 type ButtonLabelProps = ComponentPropsWithRef<'span'>
+type ButtonLabelStyles = Pick<ButtonLabelProps, 'className' | 'style'>
 
-export interface ButtonOptions {
-  button?: Pick<ButtonProps, 'disabled' | 'focusableWhenDisabled' | 'type' | 'className' | 'style'>
-  label?: Pick<ButtonLabelProps, 'className' | 'style'>
-}
+export interface ButtonOptions extends DefineButtonOptions<ButtonStyles, ButtonLabelStyles> {}
 
 export interface ButtonParts {
   Button: (props: ButtonProps) => ReactElement

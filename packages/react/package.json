@@ -1,0 +1,33 @@
+{
+  "name": "@cullenlabs/ui-react",
+  "version": "0.0.0",
+  "description": "React implementation of Cullen Labs UI components",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "pack:check": "pnpm pack --dry-run",
+    "publish:jsr": "jsr publish",
+    "publish:jsr:check": "jsr publish --dry-run --allow-dirty"
+  },
+  "dependencies": {
+    "@cullenlabs/ui-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

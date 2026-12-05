@@ -21,15 +21,23 @@ jobs:
           runtime: node@24
           cache: false
           require-lockfile: true
-      - name: Verify release version
+      - name: Verify release versions
         shell: bash
         run: |
-          package_version=$(node -p "require('./package.json').version")
-          jsr_version=$(node -p "require('./jsr.json').version")
-          test "$package_version" = "$jsr_version"
-          test "$GITHUB_REF_NAME" = "v$package_version"
-      - run: pnpm run build
-      - run: npm pack --dry-run
-      - run: pnpm exec jsr publish --dry-run
-      - run: npm publish
+          for package_directory in packages/*; do
+            (
+              cd "$package_directory"
+              package_version=$(node -p "require('./package.json').version")
+              jsr_version=$(node -p "require('./jsr.json').version")
+              test "$package_version" = "$jsr_version"
+              test "$GITHUB_REF_NAME" = "v$package_version"
+            )
+          done
+      - run: pnpm test
+      - run: pnpm run pack:check
+      - run: pnpm run publish:jsr:check
+      - name: Publish npm packages
+        run: >-
+          pnpm --recursive --filter './packages/*' publish
+          --access public --no-git-checks
       - run: pnpm run publish:jsr

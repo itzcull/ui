@@ -1,0 +1,14 @@
+{
+  "name": "@cullenlabs/ui-core",
+  "version": "0.0.0",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "publish": {
+    "include": [
+      "src"
+    ],
+    "exclude": [
+      "src/**/*.test.ts"
+    ]
+  }
+}

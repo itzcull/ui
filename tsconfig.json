@@ -1,13 +1,15 @@
 {
   "compilerOptions": {
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
     "target": "ES2022",
     "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "rewriteRelativeImportExtensions": true,
     "declaration": true,
-    "emitDeclarationOnly": true,
-    "rootDir": "src",
-    "outDir": "dist"
-  },
-  "include": ["src"]
+    "skipLibCheck": true
+  }
 }
