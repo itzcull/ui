@@ -1,0 +1,14 @@
+.consumer-preview-positioner {
+  z-index: 73;
+}
+.consumer-preview-popup {
+  width: 260px;
+  padding: 20px;
+  border-radius: 4px;
+  font-size: 18px;
+}
+.consumer-preview-scope {
+  --popover: rgb(35, 55, 75);
+  --popover-foreground: rgb(245, 240, 230);
+  font-family: monospace;
+}
