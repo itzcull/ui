@@ -1,0 +1,53 @@
+/* Caller-owned composition, deliberately imported before library styles. */
+.consumer-toggle-group-examples {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  min-width: 0;
+  color: var(--foreground);
+  background: var(--background);
+}
+.consumer-toggle-group {
+  gap: 12px;
+  padding: 8px;
+  background: var(--muted);
+}
+.consumer-toggle-group-scope {
+  font-family: monospace;
+  --muted: rgb(210, 225, 240);
+  --input: rgb(70, 80, 90);
+  --foreground: rgb(30, 60, 90);
+  --background: rgb(245, 248, 252);
+  color: var(--foreground);
+  background: var(--background);
+  padding: 8px;
+}
+.consumer-toggle-group-joined > button {
+  border-radius: 0;
+  position: relative;
+}
+.consumer-toggle-group-joined > button:focus-visible {
+  z-index: 1;
+}
+.consumer-toggle-group-joined[data-orientation='horizontal'] > button + button {
+  border-inline-start-width: 0;
+}
+.consumer-toggle-group-joined[data-orientation='horizontal'] > button:first-child {
+  border-start-start-radius: 20px;
+  border-end-start-radius: 20px;
+}
+.consumer-toggle-group-joined[data-orientation='horizontal'] > button:last-child {
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+}
+.consumer-toggle-group-joined[data-orientation='vertical'] > button + button {
+  border-top-width: 0;
+}
+.consumer-toggle-group-joined[data-orientation='vertical'] > button:first-child {
+  border-start-start-radius: 20px;
+  border-start-end-radius: 20px;
+}
+.consumer-toggle-group-joined[data-orientation='vertical'] > button:last-child {
+  border-end-start-radius: 20px;
+  border-end-end-radius: 20px;
+}
