@@ -1,0 +1,55 @@
+.consumer-tabs {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 16px;
+  font-family: sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+}
+.consumer-tabs input {
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  font: inherit;
+  padding: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.consumer-tabs label {
+  display: grid;
+  gap: 8px;
+}
+.consumer-tabs-list {
+  position: relative;
+  max-width: 100%;
+}
+.consumer-tabs-indicator {
+  position: absolute;
+  left: var(--active-tab-left);
+  top: var(--active-tab-top);
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  box-sizing: border-box;
+  border-bottom: 2px solid currentColor;
+  pointer-events: none;
+}
+.consumer-tabs-tokens {
+  --muted: rgb(210, 225, 240);
+  --foreground: rgb(30, 60, 90);
+  --muted-foreground: rgb(50, 80, 110);
+  --background: rgb(245, 248, 252);
+  font-family: monospace;
+  color: var(--foreground);
+  background: var(--background);
+  padding: 8px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.consumer-tabs-custom {
+  flex: none;
+  height: 48px;
+  padding-inline: 20px;
+  border-radius: 5px;
+}
