@@ -1,16 +1,40 @@
 # Cullen Labs UI
 
-Cullen Labs UI is a pnpm workspace with renderer-neutral component contracts and framework-specific implementations.
+Cullen Labs UI is a pnpm workspace with the styled Cullen Labs React components, renderer-neutral component contracts and framework-specific implementations.
 
 ## Packages
 
 | Package | Responsibility |
 | --- | --- |
+| `@cullenlabs/ui` | Provides the styled Cullen Labs React components, built on Base UI. |
 | `@cullenlabs/ui-core` | Defines shared component state, options, slot attributes, and behavior with `@ui-sdk/core`. |
 | `@cullenlabs/ui-react` | Implements the core contracts for React. |
 | `@cullenlabs/ui-solid` | Implements the core contracts for Solid. |
 
-## Dependency and component rules
+## Styled React components
+
+`@cullenlabs/ui` provides the styled component library, built on Base UI. The components will move to UI SDK later. Until then, the [UI SDK package rules](#ui-sdk-package-rules) do not apply to this package.
+
+The package ships compiled JavaScript, type declarations and one stylesheet. Consumers do not need Vanilla Extract. Load the stylesheet once at the application root, then import each component from its own path:
+
+```tsx
+import '@cullenlabs/ui/styles.css'
+import { Button } from '@cullenlabs/ui/button'
+
+export function SaveButton() {
+  return <Button variant="outline">Save</Button>
+}
+```
+
+- **Theme:** the stylesheet defines the design tokens as CSS variables on `:root`, such as `--primary`. Override them in your own CSS. Add the `dark` class to an ancestor to use the dark values. `@cullenlabs/ui/theme` exports the variable references as `themeVars` and does not load any CSS.
+- **Overrides:** most component styles are in the `cullen-ui` cascade layer, so your unlayered CSS takes precedence. Declare `@layer theme, base, cullen-ui, components, utilities;` before your own layers.
+- **React Server Components:** import the components from a module marked `'use client'`. Several use React state or context without their own directive.
+
+Each component lives in `pkgs/ui/src/components/<component>/<component>.tsx`, with its styles in `<component>.css.ts` and its tests beside it. A new directory there becomes a public import path without further configuration. Shared styles are in `pkgs/ui/src/styles`. The tests import `@cullenlabs/ui/*` and therefore run against the built package, using the example consumers in `pkgs/ui/fixtures`.
+
+## UI SDK package rules
+
+These rules apply to `ui-core`, `ui-react` and `ui-solid`.
 
 The core package may use only `@ui-sdk/core` and its exported subpaths as runtime dependencies. It must not import React, Solid, or renderer-specific types.
 

@@ -10,3 +10,4 @@ coverage/
 !.env.example
 .mise.local.toml
 .DS_Store
+__screenshots__/

@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     projects: [
+      'pkgs/ui/vitest.config.ts',
       { test: { name: 'core', include: ['pkgs/core/src/**/*.test.ts'] } },
       {
         test: {
