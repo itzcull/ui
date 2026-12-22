@@ -1,0 +1,7 @@
+.consumer-form {
+  display: grid;
+  gap: 19px;
+  padding: 13px;
+  font-family: monospace;
+  color: var(--form-ink, inherit);
+}

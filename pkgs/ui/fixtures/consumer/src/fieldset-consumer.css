@@ -1,0 +1,15 @@
+.consumer-fieldset {
+  display: grid;
+  gap: 32px;
+  padding: 12px;
+  border: 2px solid currentColor;
+  color: rgb(20, 60, 90);
+}
+.consumer-fieldset-legend {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgb(90, 40, 70);
+}
+.consumer-fieldset-disabled {
+  border-left: 3px solid currentColor;
+}
