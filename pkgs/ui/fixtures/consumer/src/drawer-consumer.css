@@ -1,0 +1,34 @@
+.consumer-drawer-popup {
+  width: 360px;
+  max-width: calc(100% - 32px);
+  padding: 32px;
+  gap: 12px;
+  border-radius: 4px;
+  background: rgb(12, 34, 56);
+  color: rgb(210, 220, 230);
+}
+.consumer-drawer-backdrop {
+  background: rgb(10 20 30 / 0.4);
+}
+.consumer-drawer-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.consumer-drawer-description {
+  color: rgb(170, 180, 190);
+  font-size: 18px;
+}
+.consumer-drawer-viewport {
+  padding: 40px;
+}
+.consumer-drawer-close {
+  letter-spacing: 2px;
+}
+.consumer-drawer-trigger {
+  font-size: 18px;
+}
+
+.consumer-drawer-content {
+  padding: 19px;
+}
