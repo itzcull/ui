@@ -1,0 +1,17 @@
+.consumer-number-input,
+.consumer-number-step {
+  height: 48px;
+  border: 2px solid rgb(20, 80, 120);
+  border-radius: 3px;
+  padding: 4px 19px;
+  font-size: 18px;
+  background: rgb(12, 34, 56);
+  color: rgb(240, 230, 220);
+  box-shadow: none;
+  opacity: 0.8;
+}
+.consumer-number-group {
+  display: flex;
+  gap: 8px;
+  max-width: 320px;
+}
