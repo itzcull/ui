@@ -1,0 +1,131 @@
+export const themeContract = {
+  color: {
+    background: 'background',
+    foreground: 'foreground',
+    card: 'card',
+    cardForeground: 'card-foreground',
+    popover: 'popover',
+    popoverForeground: 'popover-foreground',
+    primary: 'primary',
+    primaryForeground: 'primary-foreground',
+    secondary: 'secondary',
+    secondaryForeground: 'secondary-foreground',
+    muted: 'muted',
+    mutedForeground: 'muted-foreground',
+    accent: 'accent',
+    accentForeground: 'accent-foreground',
+    destructive: 'destructive',
+    destructiveForeground: 'destructive-foreground',
+    border: 'border',
+    input: 'input',
+    ring: 'ring',
+    chart1: 'chart-1',
+    chart2: 'chart-2',
+    chart3: 'chart-3',
+    chart4: 'chart-4',
+    chart5: 'chart-5',
+    sidebar: 'sidebar',
+    sidebarForeground: 'sidebar-foreground',
+    sidebarPrimary: 'sidebar-primary',
+    sidebarPrimaryForeground: 'sidebar-primary-foreground',
+    sidebarAccent: 'sidebar-accent',
+    sidebarAccentForeground: 'sidebar-accent-foreground',
+    sidebarBorder: 'sidebar-border',
+    sidebarRing: 'sidebar-ring'
+  },
+  radius: {
+    base: 'radius',
+    sm: 'radius-sm',
+    md: 'radius-md',
+    lg: 'radius-lg',
+    xl: 'radius-xl',
+    '2xl': 'radius-2xl',
+    '3xl': 'radius-3xl',
+    '4xl': 'radius-4xl'
+  },
+  font: {
+    heading: 'font-heading',
+    sans: 'font-sans'
+  },
+  spacing: {
+    base: 'spacing'
+  }
+} as const
+
+export const rootThemeValues = {
+  color: {
+    background: 'oklch(1 0 0)',
+    foreground: 'oklch(0.141 0.005 285.823)',
+    card: 'oklch(1 0 0)',
+    cardForeground: 'oklch(0.141 0.005 285.823)',
+    popover: 'oklch(1 0 0)',
+    popoverForeground: 'oklch(0.141 0.005 285.823)',
+    primary: 'oklch(0.508 0.118 165.612)',
+    primaryForeground: 'oklch(0.979 0.021 166.113)',
+    secondary: 'oklch(0.967 0.001 286.375)',
+    secondaryForeground: 'oklch(0.21 0.006 285.885)',
+    muted: 'oklch(0.967 0.001 286.375)',
+    mutedForeground: 'oklch(0.552 0.016 285.938)',
+    accent: 'oklch(0.967 0.001 286.375)',
+    accentForeground: 'oklch(0.21 0.006 285.885)',
+    destructive: 'oklch(0.577 0.245 27.325)',
+    destructiveForeground: 'oklch(0.985 0 0)',
+    border: 'oklch(0.92 0.004 286.32)',
+    input: 'oklch(0.92 0.004 286.32)',
+    ring: 'oklch(0.705 0.015 286.067)',
+    chart1: 'oklch(0.845 0.143 164.978)',
+    chart2: 'oklch(0.696 0.17 162.48)',
+    chart3: 'oklch(0.596 0.145 163.225)',
+    chart4: 'oklch(0.508 0.118 165.612)',
+    chart5: 'oklch(0.432 0.095 166.913)',
+    sidebar: 'oklch(0.985 0 0)',
+    sidebarForeground: 'oklch(0.141 0.005 285.823)',
+    sidebarPrimary: 'oklch(0.596 0.145 163.225)',
+    sidebarPrimaryForeground: 'oklch(0.979 0.021 166.113)',
+    sidebarAccent: 'oklch(0.967 0.001 286.375)',
+    sidebarAccentForeground: 'oklch(0.21 0.006 285.885)',
+    sidebarBorder: 'oklch(0.92 0.004 286.32)',
+    sidebarRing: 'oklch(0.705 0.015 286.067)'
+  },
+  radius: {
+    base: '0.625rem'
+  },
+  spacing: {
+    base: '0.25rem'
+  }
+} as const
+
+export const darkColorThemeValues = {
+  background: 'oklch(0.141 0.005 285.823)',
+  foreground: 'oklch(0.985 0 0)',
+  card: 'oklch(0.21 0.006 285.885)',
+  cardForeground: 'oklch(0.985 0 0)',
+  popover: 'oklch(0.21 0.006 285.885)',
+  popoverForeground: 'oklch(0.985 0 0)',
+  primary: 'oklch(0.432 0.095 166.913)',
+  primaryForeground: 'oklch(0.979 0.021 166.113)',
+  secondary: 'oklch(0.274 0.006 286.033)',
+  secondaryForeground: 'oklch(0.985 0 0)',
+  muted: 'oklch(0.274 0.006 286.033)',
+  mutedForeground: 'oklch(0.705 0.015 286.067)',
+  accent: 'oklch(0.274 0.006 286.033)',
+  accentForeground: 'oklch(0.985 0 0)',
+  destructive: 'oklch(0.704 0.191 22.216)',
+  destructiveForeground: 'oklch(0.985 0 0)',
+  border: 'oklch(1 0 0 / 10%)',
+  input: 'oklch(1 0 0 / 15%)',
+  ring: 'oklch(0.552 0.016 285.938)',
+  chart1: 'oklch(0.845 0.143 164.978)',
+  chart2: 'oklch(0.696 0.17 162.48)',
+  chart3: 'oklch(0.596 0.145 163.225)',
+  chart4: 'oklch(0.508 0.118 165.612)',
+  chart5: 'oklch(0.432 0.095 166.913)',
+  sidebar: 'oklch(0.21 0.006 285.885)',
+  sidebarForeground: 'oklch(0.985 0 0)',
+  sidebarPrimary: 'oklch(0.696 0.17 162.48)',
+  sidebarPrimaryForeground: 'oklch(0.262 0.051 172.552)',
+  sidebarAccent: 'oklch(0.274 0.006 286.033)',
+  sidebarAccentForeground: 'oklch(0.985 0 0)',
+  sidebarBorder: 'oklch(1 0 0 / 10%)',
+  sidebarRing: 'oklch(0.552 0.016 285.938)'
+} as const
