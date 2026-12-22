@@ -1,0 +1,17 @@
+.consumer-toggle {
+  height: 48px;
+  min-width: 64px;
+  padding-inline: 20px;
+  border-radius: 5px;
+  background: rgb(20, 60, 90);
+  color: rgb(240, 230, 220);
+  font-family: monospace;
+}
+.consumer-toggle[aria-pressed='true'] {
+  background: rgb(90, 40, 70);
+}
+.consumer-toggle-icon {
+  width: 24px;
+  height: 20px;
+  color: rgb(200, 100, 50);
+}
