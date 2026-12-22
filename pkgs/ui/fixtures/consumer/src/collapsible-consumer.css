@@ -1,0 +1,20 @@
+/* Loaded before the library: all Collapsible presentation belongs to this consumer. */
+.consumer-collapsible-root {
+  padding: 13px;
+  color: rgb(20, 60, 90);
+  background: rgb(230, 240, 250);
+}
+.consumer-collapsible-trigger {
+  padding: 7px;
+  border-radius: 3px;
+  font: inherit;
+}
+.consumer-collapsible-panel {
+  padding: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .consumer-collapsible-panel {
+    animation: none;
+    transition: none;
+  }
+}
