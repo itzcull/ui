@@ -1,0 +1,7 @@
+.consumer-separator {
+  width: 80px;
+  height: 5px;
+  margin-top: 9px;
+  background-color: rgb(12, 34, 56);
+  flex-shrink: 1;
+}
