@@ -1,0 +1,41 @@
+.autocomplete-input-override {
+  height: 48px;
+  border-radius: 4px;
+  font-size: 18px;
+}
+.autocomplete-group-override {
+  height: 52px;
+  border-radius: 6px;
+  border-color: rgb(9, 80, 90);
+}
+.autocomplete-icon-override {
+  width: 20px;
+  color: rgb(9, 80, 90);
+}
+.autocomplete-positioner-override {
+  z-index: 65;
+}
+.autocomplete-popup-override {
+  border-radius: 5px;
+  background: rgb(240, 245, 235);
+  color: rgb(9, 40, 50);
+}
+.autocomplete-list-override {
+  padding: 10px;
+}
+.autocomplete-item-override {
+  padding: 12px;
+  font-size: 16px;
+}
+.autocomplete-item-override[data-highlighted] {
+  background: rgb(220, 240, 230);
+}
+.autocomplete-label-override {
+  font-size: 15px;
+}
+.autocomplete-empty-override {
+  font-size: 17px;
+}
+.autocomplete-separator-override {
+  height: 3px;
+}
