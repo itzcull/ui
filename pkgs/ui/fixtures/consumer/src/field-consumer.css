@@ -1,0 +1,28 @@
+.consumer-field-root {
+  gap: 19px;
+  padding: 7px;
+}
+.consumer-field-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgb(12, 34, 56);
+}
+.consumer-field-description {
+  font-size: 16px;
+  color: rgb(45, 67, 89);
+}
+.consumer-field-error {
+  font-size: 17px;
+  color: rgb(123, 45, 67);
+}
+.consumer-field-control {
+  height: 48px;
+  border-radius: 4px;
+  background-color: rgb(234, 235, 236);
+}
+.consumer-field-root[data-invalid] {
+  color: rgb(78, 90, 12);
+}
+.consumer-field-label[data-disabled] {
+  opacity: 0.8;
+}
