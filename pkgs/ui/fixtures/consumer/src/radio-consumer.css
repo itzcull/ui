@@ -1,0 +1,12 @@
+.fixture-radio {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.fixture-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
