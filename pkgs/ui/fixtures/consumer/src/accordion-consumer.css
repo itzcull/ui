@@ -1,0 +1,33 @@
+.consumer-accordion-root {
+  width: 320px;
+  border-radius: 4px;
+}
+.consumer-accordion-item[data-open] {
+  background-color: rgb(12, 34, 56);
+}
+.consumer-accordion-item:not(:last-child) {
+  border-bottom: 3px solid rgb(12, 34, 56);
+}
+.consumer-accordion-header {
+  display: block;
+  margin: 0;
+}
+.consumer-accordion-trigger {
+  padding: 24px;
+  font-size: 18px;
+  color: rgb(210, 220, 230);
+}
+.consumer-accordion-trigger[data-panel-open] {
+  background-color: rgb(20, 40, 60);
+}
+.consumer-accordion-trigger[data-disabled] {
+  opacity: 0.8;
+}
+.consumer-accordion-trigger:focus-visible {
+  border-color: rgb(100, 20, 30);
+  box-shadow: none;
+}
+.consumer-accordion-panel {
+  padding-inline: 24px;
+  font-size: 16px;
+}
