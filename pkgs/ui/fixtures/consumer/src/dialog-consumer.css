@@ -1,0 +1,30 @@
+.consumer-dialog-popup {
+  width: 360px;
+  max-width: calc(100% - 32px);
+  padding: 32px;
+  gap: 12px;
+  border-radius: 4px;
+  background: rgb(12, 34, 56);
+  color: rgb(210, 220, 230);
+}
+.consumer-dialog-backdrop {
+  background: rgb(10 20 30 / 0.4);
+}
+.consumer-dialog-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.consumer-dialog-description {
+  color: rgb(170, 180, 190);
+  font-size: 18px;
+}
+.consumer-dialog-viewport {
+  padding: 40px;
+}
+.consumer-dialog-close {
+  letter-spacing: 2px;
+}
+.consumer-dialog-trigger {
+  font-size: 18px;
+}
