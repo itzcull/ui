@@ -1,0 +1,45 @@
+.consumer-radio-group-example {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.consumer-radio-group-form {
+  display: grid;
+  gap: 16px;
+}
+
+.consumer-radio-group-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Caller-owned extensions of the explicitly composed Radio collaborator. */
+.consumer-radio-group-radio {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.consumer-radio-group-radio:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.consumer-radio-group-spaced {
+  --foreground: rgb(20, 60, 100);
+  box-sizing: border-box;
+  gap: 20px;
+  font-family: monospace;
+  color: var(--foreground);
+  background: rgb(240, 245, 250);
+}
