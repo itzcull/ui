@@ -1,0 +1,7 @@
+.consumer-checkbox-group {
+  display: grid;
+  width: 280px;
+  gap: 24px;
+  color: rgb(20, 60, 90);
+  background: rgb(230, 240, 250);
+}
