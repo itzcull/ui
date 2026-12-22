@@ -1,0 +1,33 @@
+.consumer-slider-example {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  padding: 1rem;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.consumer-slider-example form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.consumer-slider-control {
+  height: 2.75rem;
+}
+
+.consumer-slider-range {
+  --primary: rgb(20, 100, 120);
+  font-family: monospace;
+}
+
+.consumer-slider-track {
+  height: 1rem;
+  border-radius: 0.25rem;
+}
+
+.consumer-slider-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
