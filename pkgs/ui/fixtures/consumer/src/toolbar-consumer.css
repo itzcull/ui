@@ -1,0 +1,23 @@
+.consumer-toolbar-scope {
+  --border: rgb(70, 80, 90);
+  --ring: rgb(30, 90, 120);
+  font-family: monospace;
+}
+.consumer-toolbar {
+  gap: 12px;
+}
+.consumer-toolbar-action {
+  height: 48px;
+  padding-inline: 20px;
+  border-radius: 5px;
+  background: rgb(20, 60, 90);
+  color: white;
+}
+.consumer-toolbar-input {
+  width: 90px;
+  border-radius: 4px;
+}
+.consumer-toolbar-separator {
+  background: rgb(120, 40, 70);
+  width: 3px;
+}
