@@ -1,0 +1,47 @@
+.fixture-context-menu-scope {
+  --popover: rgb(45, 65, 85);
+}
+.fixture-context-menu-positioner {
+  z-index: 75;
+}
+.fixture-context-menu-popup {
+  padding: 20px;
+  font-size: 18px;
+  width: 280px;
+  border-radius: 4px;
+}
+.fixture-context-menu-item,
+.fixture-context-menu-link,
+.fixture-context-menu-check,
+.fixture-context-menu-radio,
+.fixture-context-menu-subtrigger {
+  padding: 16px;
+  font-size: 18px;
+  border-radius: 3px;
+  color: rgb(20, 80, 120);
+}
+.fixture-context-menu-item[data-highlighted],
+.fixture-context-menu-item:focus {
+  background: rgb(210, 225, 240);
+  color: rgb(10, 40, 70);
+}
+.fixture-context-menu-label {
+  padding: 16px;
+  font-size: 16px;
+  color: rgb(90, 110, 130);
+}
+.fixture-context-menu-indicator {
+  width: 20px;
+  height: 20px;
+  right: 16px;
+  color: rgb(90, 110, 130);
+}
+.fixture-context-menu-separator {
+  height: 3px;
+  background: rgb(90, 110, 130);
+}
+
+.fixture-context-menu-trigger {
+  user-select: text;
+  padding: 16px;
+}
