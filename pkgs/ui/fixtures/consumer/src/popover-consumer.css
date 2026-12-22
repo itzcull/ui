@@ -1,0 +1,19 @@
+.consumer-popover-positioner {
+  z-index: 71;
+}
+.consumer-popover-popup {
+  padding: 20px;
+  font-size: 18px;
+  width: 250px;
+}
+.consumer-popover-title {
+  font-size: 20px;
+}
+.consumer-popover-description {
+  color: rgb(220, 230, 240);
+}
+.consumer-popover-scope {
+  --popover: rgb(45, 65, 85);
+  --popover-foreground: rgb(240, 245, 250);
+  font-family: monospace;
+}
