@@ -2,12 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
-  "include": [
-    "pkgs/*/vite.config.ts",
-    "vite.config.mts"
-  ]
+  "include": ["pkgs/*/vite.config.ts", "vite.config.mts"]
 }

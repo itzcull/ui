@@ -1,10 +1,19 @@
 import {
-  createContext, createElement, useContext, useId, useMemo,
-  type ComponentPropsWithRef, type CSSProperties, type ReactElement
+  createContext,
+  createElement,
+  useContext,
+  useId,
+  useMemo,
+  type ComponentPropsWithRef,
+  type CSSProperties,
+  type ReactElement
 } from 'react'
 import {
-  buttonAttributes, prepareButtonRecipe,
-  type ButtonRecipe, type ButtonVariants, type ButtonState,
+  buttonAttributes,
+  prepareButtonRecipe,
+  type ButtonRecipe,
+  type ButtonVariants,
+  type ButtonState,
   type DefineButtonOptions
 } from '@cullenlabs/ui-core'
 
@@ -13,7 +22,8 @@ interface ButtonStyles {
   style?: CSSProperties | ((state: ButtonState) => CSSProperties | undefined)
 }
 
-interface ButtonProps extends Omit<ComponentPropsWithRef<'button'>, keyof ButtonStyles>, ButtonStyles {
+interface ButtonProps
+  extends Omit<ComponentPropsWithRef<'button'>, keyof ButtonStyles>, ButtonStyles {
   focusableWhenDisabled?: boolean
 }
 
@@ -35,8 +45,13 @@ export function defineButton<const D = {}>(options?: ButtonOptions<D>): ButtonPa
 
   function Button(props: ButtonProps & Partial<ButtonVariants<D>>): ReactElement {
     const {
-      disabled = false, focusableWhenDisabled = false, type = 'button',
-      className, style, onClickCapture, ...elementProps
+      disabled = false,
+      focusableWhenDisabled = false,
+      type = 'button',
+      className,
+      style,
+      onClickCapture,
+      ...elementProps
     } = { ...options?.button, ...options?.config, ...props }
     for (const key of recipe.variantNames) Reflect.deleteProperty(elementProps, key)
     const slots = recipe.resolve(props, disabled)
@@ -46,18 +61,27 @@ export function defineButton<const D = {}>(options?: ButtonOptions<D>): ButtonPa
       [id, disabled, focusableWhenDisabled]
     )
 
-    return createElement(LabelAttributes.Provider, { value: { ...label, ...slots.label } }, createElement('button', {
-      ...root,
-      ...elementProps,
-      type,
-      disabled: root.disabled !== undefined,
-      className: typeof className === 'function' ? className({ disabled }) : className ?? slots.root.className,
-      style: typeof style === 'function' ? style({ disabled }) : style ?? slots.root.style,
-      onClickCapture: disabled ? event => {
-        event.preventDefault()
-        event.stopPropagation()
-      } : onClickCapture
-    }))
+    return createElement(
+      LabelAttributes.Provider,
+      { value: { ...label, ...slots.label } },
+      createElement('button', {
+        ...root,
+        ...elementProps,
+        type,
+        disabled: root.disabled !== undefined,
+        className:
+          typeof className === 'function'
+            ? className({ disabled })
+            : (className ?? slots.root.className),
+        style: typeof style === 'function' ? style({ disabled }) : (style ?? slots.root.style),
+        onClickCapture: disabled
+          ? event => {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+          : onClickCapture
+      })
+    )
   }
 
   function ButtonLabel(props: ButtonLabelProps): ReactElement {

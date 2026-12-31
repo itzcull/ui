@@ -4,11 +4,11 @@ Cullen Labs UI is a pnpm workspace with renderer-neutral component contracts and
 
 ## Packages
 
-| Package | Responsibility |
-| --- | --- |
-| `@cullenlabs/ui-core` | Defines shared component state, options, slot attributes, and behavior with `@ui-sdk/core`. |
-| `@cullenlabs/ui-react` | Implements the core contracts for React. |
-| `@cullenlabs/ui-solid` | Implements the core contracts for Solid. |
+| Package                | Responsibility                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| `@cullenlabs/ui-core`  | Defines shared component state, options, slot attributes, and behavior with `@ui-sdk/core`. |
+| `@cullenlabs/ui-react` | Implements the core contracts for React.                                                    |
+| `@cullenlabs/ui-solid` | Implements the core contracts for Solid.                                                    |
 
 ## Dependency and component rules
 

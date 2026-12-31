@@ -31,7 +31,10 @@ export interface ButtonAttributes {
 const button = definePrimitive({
   name: 'button',
   options: { disabled: 'boolean', focusableWhenDisabled: 'boolean' },
-  state: ({ disabled, focusableWhenDisabled }: ButtonBehavior) => ({ disabled, focusableWhenDisabled }),
+  state: ({ disabled, focusableWhenDisabled }: ButtonBehavior) => ({
+    disabled,
+    focusableWhenDisabled
+  }),
   api: () => ({}),
   slots: slot => ({
     root: slot({

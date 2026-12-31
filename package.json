@@ -3,10 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "packageManager": "pnpm@11.17.0",
-  "engines": {
-    "node": "^24.11.0 || >=26.0.0"
-  },
   "scripts": {
     "build": "pnpm --recursive --if-present run build",
     "test": "pnpm run build && pnpm run typecheck && vp test run",
@@ -29,5 +25,9 @@
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
-  }
+  },
+  "engines": {
+    "node": "^24.11.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@11.17.0"
 }
