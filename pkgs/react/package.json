@@ -18,7 +18,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.json",
+    "build": "vp build && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json",
     "pack:check": "pnpm pack --dry-run",
     "publish:jsr": "jsr publish",
