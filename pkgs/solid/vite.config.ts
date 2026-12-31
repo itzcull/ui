@@ -1,5 +1,5 @@
 import { isAbsolute } from 'node:path'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
   build: {

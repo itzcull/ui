@@ -4,7 +4,7 @@
     "emitDeclarationOnly": false,
     "noEmit": true,
     "types": [
-      "vitest/globals"
+      "vite-plus/test/globals"
     ]
   },
   "include": [

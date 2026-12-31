@@ -8,6 +8,6 @@
   },
   "include": [
     "pkgs/*/vite.config.ts",
-    "vitest.config.mts"
+    "vite.config.mts"
   ]
 }

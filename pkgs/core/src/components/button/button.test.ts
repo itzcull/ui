@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test } from 'vite-plus/test'
 import { buttonAttributes } from './button.ts'
 import { prepareButtonRecipe } from './button-styles.ts'
 

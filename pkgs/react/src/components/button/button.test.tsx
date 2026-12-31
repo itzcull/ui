@@ -1,9 +1,9 @@
 import { createElement, type ReactElement } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
-import { page, userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vite-plus/test/browser'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, onTestFinished, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vite-plus/test'
 import { defineButton } from './button.tsx'
 
 function mount(element: ReactElement) {
