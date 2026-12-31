@@ -19,22 +19,22 @@ const { Button, ButtonLabel } = defineButton({
     root: {
       base: ({ disabled }) => ({
         className: 'button',
-        style: { opacity: disabled ? 0.5 : 1 },
+        style: { opacity: disabled ? 0.5 : 1 }
       }),
       kind: {
         ghost: { className: 'button-ghost' },
-        primary: { className: 'button-primary' },
-      },
+        primary: { className: 'button-primary' }
+      }
     },
     label: {
       base: { className: 'button-label' },
       colour: {
         red: ({ kind }) => ({
-          className: kind === 'ghost' ? 'label-danger' : 'label-red',
-        }),
-      },
-    },
-  },
+          className: kind === 'ghost' ? 'label-danger' : 'label-red'
+        })
+      }
+    }
+  }
 })
 ```
 
@@ -62,10 +62,10 @@ The [workspace layout](../README.md#source-and-test-layout) separates the shared
 
 Use the [colocated test convention](../README.md#source-and-test-layout). Specify shared rules in core. Verify observable results through each renderer:
 
-| Category | Example acceptance case |
-| --- | --- |
-| API usage | Set `colour="red"` on one button. Only that button runs the label's `red` callback. Accept `kind="tertiary"` without a matching style entry. Reject `kind="outline"` at type-check time. |
-| Browser behaviour | Activate the enabled button with the keyboard. It invokes the consumer's click handler. After setting `disabled`, the same action must not invoke it. |
-| Styling application | Supply a CSS rule for `label-danger`. In a browser, check the label’s computed style when both conditions match and after changing `kind`. Check the root’s inline opacity separately. |
+| Category            | Example acceptance case                                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API usage           | Set `colour="red"` on one button. Only that button runs the label's `red` callback. Accept `kind="tertiary"` without a matching style entry. Reject `kind="outline"` at type-check time. |
+| Browser behaviour   | Activate the enabled button with the keyboard. It invokes the consumer's click handler. After setting `disabled`, the same action must not invoke it.                                    |
+| Styling application | Supply a CSS rule for `label-danger`. In a browser, check the label’s computed style when both conditions match and after changing `kind`. Check the root’s inline opacity separately.   |
 
 For Button's fallback value, reserved names, and precedence rules, see the [React Button contract](../README.md#react-button).

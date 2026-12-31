@@ -7,7 +7,9 @@ export default defineConfig({
       external(id) {
         if (id.startsWith('.') || isAbsolute(id) || id.startsWith('\0')) return false
         if (/^(solid-js|@cullenlabs\/ui-core)(\/|$)/.test(id)) return true
-        throw new Error(`Unsupported Solid runtime import: ${id}. Use @cullenlabs/ui-core or Solid.`)
+        throw new Error(
+          `Unsupported Solid runtime import: ${id}. Use @cullenlabs/ui-core or Solid.`
+        )
       }
     },
     lib: {

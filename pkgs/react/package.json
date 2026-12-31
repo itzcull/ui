@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "description": "React implementation of Cullen Labs UI components",
   "license": "MIT",
-  "type": "module",
   "files": [
     "dist"
   ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

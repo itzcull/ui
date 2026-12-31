@@ -1,4 +1,8 @@
-export { prepareButtonRecipe, type ButtonRecipe, type ButtonVariants } from './components/button/button-styles.ts'
+export {
+  prepareButtonRecipe,
+  type ButtonRecipe,
+  type ButtonVariants
+} from './components/button/button-styles.ts'
 export {
   buttonAttributes,
   type ButtonAttributes,

@@ -3,12 +3,8 @@
   "compilerOptions": {
     "emitDeclarationOnly": false,
     "noEmit": true,
-    "types": [
-      "vite-plus/test/globals"
-    ]
+    "types": ["vite-plus/test/globals"]
   },
-  "include": [
-    "src"
-  ],
+  "include": ["src"],
   "exclude": []
 }
